@@ -14,6 +14,7 @@
     "./styles": "./npm-package/dist/jordium-gantt-vue3-styles.js",
     "./styles.js": "./npm-package/dist/jordium-gantt-vue3-styles.js",
     "./index.css": "./npm-package/dist/assets/jordium-gantt-vue3.css",
+    "./dist/assets/jordium-gantt-vue3.css": "./npm-package/dist/assets/jordium-gantt-vue3.css",
     "./npm-package/*": "./npm-package/*"
   },
   "files": [
@@ -112,3 +113,4 @@
     "minimatch": "^10.0.1"
   }
 }
+

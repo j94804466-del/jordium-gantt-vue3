@@ -38,6 +38,7 @@ export type {
 } from './models/configs/ResourceListConfig' // v1.9.0 导出资源配置类型
 export type { TaskBarConfig, LinkConfig, LinkType } from './models/configs/TaskBarConfig'
 export type { ToolbarConfig } from './models/configs/ToolbarConfig'
+export type { DependencyLineStyle, DependencyLineState, DependencyLineStyleContext, DependencyLineStyleResolver } from './models/configs/DependencyLineConfig'
 export type {
   CalendarScale,
   CalendarSelectionDraft,

@@ -4,6 +4,7 @@ import type { Task } from '../models/classes/Task'
 import { getPredecessorIds } from '../utils/predecessorUtils'
 import { CanvasContextManager } from '../utils/canvasUtils'
 import type { LinkConfig } from '../models/configs/TaskBarConfig'
+import type { DependencyLineState, DependencyLineStyle, DependencyLineStyleResolver } from '../models/configs/DependencyLineConfig'
 import { DEFAULT_LINK_CONFIG } from '../models/configs/TaskBarConfig'
 
 // 定义 TaskBar 位置信息类型
@@ -41,6 +42,7 @@ interface Props {
   isScrolling?: boolean
   /** R1: 连线样式配置 */
   linkConfig?: LinkConfig
+  dependencyLineStyleResolver?: DependencyLineStyleResolver
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -51,6 +53,7 @@ const props = withDefaults(defineProps<Props>(), {
   offsetTop: 0,
   isScrolling: false,
   linkConfig: undefined,
+  dependencyLineStyleResolver: undefined,
 })
 
 // 通过inject获取主题
@@ -153,6 +156,7 @@ const drawLinks = () => {
     arrowAngle: number
     /** R1: 正交折线折点列表（bezier/straight 不使用） */
     polyPoints?: Array<{ x: number; y: number }>
+    style?: DependencyLineStyle
   }
 
   // 按样式分组线条数据（减少状态切换）
@@ -351,14 +355,27 @@ const drawLinks = () => {
         }
       }
 
-      const lineData: LineData = { x1, y1, x2, y2, c1x, c1y, c2x, c2y, arrowAngle, polyPoints }
-
-      // 根据状态分组
+      let lineState: DependencyLineState
       if (isLineHighlighted) {
-        highlightedLines.push(lineData)
+        lineState = 'highlighted'
       } else if (isLineHovered) {
-        hoveredLines.push(lineData)
+        lineState = 'hovered'
       } else if (isHighlightMode) {
+        lineState = 'faded'
+      } else {
+        lineState = 'normal'
+      }
+
+      const lineData: LineData = {
+        x1, y1, x2, y2, c1x, c1y, c2x, c2y, arrowAngle, polyPoints,
+        style: props.dependencyLineStyleResolver?.({ sourceTask: predecessorTask, targetTask: task, state: lineState }),
+      }
+
+      if (lineState === 'highlighted') {
+        highlightedLines.push(lineData)
+      } else if (lineState === 'hovered') {
+        hoveredLines.push(lineData)
+      } else if (lineState === 'faded') {
         fadedLines.push(lineData)
       } else {
         normalLines.push(lineData)

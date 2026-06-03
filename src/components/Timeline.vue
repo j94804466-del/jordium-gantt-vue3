@@ -21,6 +21,7 @@ import GanttConflicts from './Timeline/GanttConflicts.vue'
 import { useI18n } from '../composables/useI18n'
 import { useViewMode } from '../composables/useViewMode' // v1.9.9 视图模式状态管理
 import type { TaskBarConfig } from '../models/configs/TaskBarConfig'
+import type { DependencyLineStyleResolver } from '../models/configs/DependencyLineConfig'
 import { getPredecessorIds } from '../utils/predecessorUtils'
 import { getEffectiveEndDateOnly } from '../utils/dateBoundaryUtils'
 import { perfMonitor } from '../utils/perfMonitor'
@@ -86,6 +87,7 @@ interface Props {
   enableParentTaskAutoSchedule?: boolean
   /** R1: 连线样式配置（透传给 GanttLinks） */
   linkConfig?: import('../models/configs/TaskBarConfig').LinkConfig
+  dependencyLineStyleResolver?: DependencyLineStyleResolver
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -6426,6 +6428,7 @@ const handleAddSuccessor = (task: Task) => {
             :show-links="viewMode === 'task'"
             :is-scrolling="isTimelineScrolling"
             :link-config="props.linkConfig"
+            :dependency-line-style-resolver="props.dependencyLineStyleResolver"
           />
           <div class="task-rows" :style="{ height: `${contentHeight}px` }">
             <!-- 任务视图：使用虚拟滚动分批渲染可见任务（taskRenderedItems 每帧限流 3 行新增）-->

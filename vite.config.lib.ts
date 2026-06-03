@@ -26,7 +26,7 @@ export default defineConfig({
     generateCssExportPlugin(),
   ],
   build: {
-    outDir: '../npm-package/dist',
+    outDir: 'npm-package/dist',
     emptyOutDir: true,
     lib: {
       entry: './src/index.ts',

@@ -51,6 +51,7 @@ import {
 } from '../models/configs/TaskListConfig'
 import type { TaskBarConfig } from '../models/configs/TaskBarConfig'
 import { DEFAULT_LINK_CONFIG, type LinkConfig } from '../models/configs/TaskBarConfig'
+import type { DependencyLineStyleResolver } from '../models/configs/DependencyLineConfig'
 import { TimelineScale, SCALE_CONFIGS } from '../models/types/TimelineScale'
 import type { TimelineScaleConfig } from '../models/types/TimelineScale'
 import { detectConflicts } from '../utils/conflictUtils'
@@ -114,6 +115,7 @@ const props = withDefaults(defineProps<Props>(), {
   rowHeight: 51,
   enableParentTaskAutoSchedule: true,
   enableResourceLaneStacking: true,
+  dependencyLineStyleResolver: undefined,
 })
 
 const emit = defineEmits([
@@ -791,6 +793,7 @@ interface Props {
   enableResourceLaneStacking?: boolean
   /** R1: 连线样式配置 */
   linkConfig?: LinkConfig
+  dependencyLineStyleResolver?: DependencyLineStyleResolver
 }
 
 // TaskList的固定总长度（所有列的最小宽度之和 + 边框等额外空间）
@@ -4453,6 +4456,7 @@ defineExpose({
             :milestone-label-position="props.milestoneLabelPosition"
             :enable-parent-task-auto-schedule="props.enableParentTaskAutoSchedule"
             :link-config="resolvedLinkConfig"
+            :dependency-line-style-resolver="props.dependencyLineStyleResolver"
             :pending-task-background-color="props.pendingTaskBackgroundColor"
             :delay-task-background-color="props.delayTaskBackgroundColor"
             :complete-task-background-color="props.completeTaskBackgroundColor"

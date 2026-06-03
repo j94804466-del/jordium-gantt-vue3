@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, onUnmounted, computed, inject, type Ref } from 'vue'
 import type { Task } from '../models/classes/Task'
+import type {
+  DependencyLineState,
+  DependencyLineStyleResolver,
+} from '../models/configs/DependencyLineConfig'
 import { getPredecessorIds } from '../utils/predecessorUtils'
 import { CanvasContextManager } from '../utils/canvasUtils'
 
@@ -37,6 +41,7 @@ interface Props {
   // 主题模式通过inject获取，不再需要props
   // 滚动优化：垂直滚动时跳过 canvas 重绘，等滚动停止后一次性重绘
   isScrolling?: boolean
+  dependencyLineStyleResolver?: DependencyLineStyleResolver
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -46,6 +51,7 @@ const props = withDefaults(defineProps<Props>(), {
   offsetLeft: 0,
   offsetTop: 0,
   isScrolling: false,
+  dependencyLineStyleResolver: undefined,
 })
 
 // 通过inject获取主题
@@ -65,6 +71,66 @@ let pendingRedrawOnScrollStop = false
 
 // 当前主题（用于分隔线颜色）
 const isDarkTheme = computed(() => injectedTheme.value === 'dark')
+
+interface ResolvedDependencyLineStyle {
+  strokeColor: string
+  arrowColor: string
+  lineWidth: number
+  lineDash: number[]
+  opacity: number
+}
+
+const DEFAULT_LINE_STYLES: Record<DependencyLineState, ResolvedDependencyLineStyle> = {
+  highlighted: {
+    strokeColor: '#409eff',
+    arrowColor: '#409eff',
+    lineWidth: 4,
+    lineDash: [6, 4],
+    opacity: 1,
+  },
+  hovered: {
+    strokeColor: '#67c23a',
+    arrowColor: '#67c23a',
+    lineWidth: 3,
+    lineDash: [6, 4],
+    opacity: 1,
+  },
+  normal: {
+    strokeColor: '#c0c4cc',
+    arrowColor: '#c0c4cc',
+    lineWidth: 2,
+    lineDash: [6, 4],
+    opacity: 1,
+  },
+  faded: {
+    strokeColor: '#c0c4cc',
+    arrowColor: '#c0c4cc',
+    lineWidth: 2,
+    lineDash: [6, 4],
+    opacity: 0.2,
+  },
+}
+
+const buildLineStyle = (
+  sourceTask: Task,
+  targetTask: Task,
+  state: DependencyLineState
+): ResolvedDependencyLineStyle => {
+  const defaults = DEFAULT_LINE_STYLES[state]
+  const override = props.dependencyLineStyleResolver?.({
+    sourceTask,
+    targetTask,
+    state,
+  })
+
+  return {
+    strokeColor: override?.strokeColor ?? defaults.strokeColor,
+    arrowColor: override?.arrowColor ?? override?.strokeColor ?? defaults.arrowColor,
+    lineWidth: override?.lineWidth ?? defaults.lineWidth,
+    lineDash: override?.lineDash ?? defaults.lineDash,
+    opacity: override?.opacity ?? defaults.opacity,
+  }
+}
 
 /**
  * 绘制关系线到 Canvas
@@ -146,13 +212,26 @@ const drawLinks = () => {
     c2x: number
     c2y: number
     arrowAngle: number
+    style: ResolvedDependencyLineStyle
   }
 
-  // 按样式分组线条数据（减少状态切换）
-  const highlightedLines: LineData[] = []
-  const hoveredLines: LineData[] = []
-  const normalLines: LineData[] = []
-  const fadedLines: LineData[] = [] // 高亮模式下的普通线条（半透明）
+  const lineGroups = new Map<string, { style: ResolvedDependencyLineStyle; lines: LineData[] }>()
+
+  const pushLine = (line: LineData) => {
+    const key = JSON.stringify({
+      strokeColor: line.style.strokeColor,
+      arrowColor: line.style.arrowColor,
+      lineWidth: line.style.lineWidth,
+      lineDash: line.style.lineDash,
+      opacity: line.style.opacity,
+    })
+    const group = lineGroups.get(key)
+    if (group) {
+      group.lines.push(line)
+      return
+    }
+    lineGroups.set(key, { style: line.style, lines: [line] })
+  }
 
   for (const task of props.tasks) {
     if (!task.predecessor || !props.taskBarPositions[task.id]) continue
@@ -162,8 +241,9 @@ const drawLinks = () => {
     for (const predecessorId of predecessorIds) {
       const fromBar = props.taskBarPositions[predecessorId]
       const toBar = props.taskBarPositions[task.id]
+      const predecessorTask = props.tasks.find(item => item.id === predecessorId)
 
-      if (!fromBar || !toBar || !currentTaskIds.has(predecessorId)) {
+      if (!fromBar || !toBar || !currentTaskIds.has(predecessorId) || !predecessorTask) {
         continue
       }
 
@@ -283,106 +363,56 @@ const drawLinks = () => {
 
       // 预计算箭头角度（使用控制点到终点的角度，更准确）
       const arrowAngle = Math.atan2(y2 - c2y, x2 - c2x)
-      const lineData: LineData = { x1, y1, x2, y2, c1x, c1y, c2x, c2y, arrowAngle }
-
-      // 根据状态分组
+      let state: DependencyLineState
       if (isLineHighlighted) {
-        highlightedLines.push(lineData)
+        state = 'highlighted'
       } else if (isLineHovered) {
-        hoveredLines.push(lineData)
+        state = 'hovered'
       } else if (isHighlightMode) {
-        fadedLines.push(lineData)
+        state = 'faded'
       } else {
-        normalLines.push(lineData)
+        state = 'normal'
       }
+
+      pushLine({
+        x1,
+        y1,
+        x2,
+        y2,
+        c1x,
+        c1y,
+        c2x,
+        c2y,
+        arrowAngle,
+        style: buildLineStyle(predecessorTask, task, state),
+      })
     }
   }
 
-  // 批量绘制：设置虚线样式（所有线条共用）
-  ctx.setLineDash([6, 4])
+  for (const group of lineGroups.values()) {
+    const { style, lines } = group
+    if (lines.length === 0) continue
 
-  // 批量绘制高亮线条
-  if (highlightedLines.length > 0) {
-    ctx.strokeStyle = '#409eff'
-    ctx.fillStyle = '#409eff'
-    ctx.lineWidth = 4
-    ctx.globalAlpha = 1
+    ctx.strokeStyle = style.strokeColor
+    ctx.fillStyle = style.arrowColor
+    ctx.lineWidth = style.lineWidth
+    ctx.globalAlpha = style.opacity
+    ctx.setLineDash(style.lineDash)
 
     ctx.beginPath()
-    for (const line of highlightedLines) {
+    for (const line of lines) {
       ctx.moveTo(line.x1, line.y1)
       ctx.bezierCurveTo(line.c1x, line.c1y, line.c2x, line.c2y, line.x2, line.y2)
     }
     ctx.stroke()
 
-    // 批量绘制箭头
-    for (const line of highlightedLines) {
+    for (const line of lines) {
       drawArrowOptimized(ctx, line.x2, line.y2, line.arrowAngle)
     }
   }
 
-  // 批量绘制悬停线条
-  if (hoveredLines.length > 0) {
-    ctx.strokeStyle = '#67c23a'
-    ctx.fillStyle = '#67c23a'
-    ctx.lineWidth = 3
-    ctx.globalAlpha = 1
-
-    ctx.beginPath()
-    for (const line of hoveredLines) {
-      ctx.moveTo(line.x1, line.y1)
-      ctx.bezierCurveTo(line.c1x, line.c1y, line.c2x, line.c2y, line.x2, line.y2)
-    }
-    ctx.stroke()
-
-    // 批量绘制箭头
-    for (const line of hoveredLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, line.arrowAngle)
-    }
-  }
-
-  // 批量绘制普通线条
-  if (normalLines.length > 0) {
-    ctx.strokeStyle = '#c0c4cc'
-    ctx.fillStyle = '#c0c4cc'
-    ctx.lineWidth = 2
-    ctx.globalAlpha = 1
-
-    ctx.beginPath()
-    for (const line of normalLines) {
-      ctx.moveTo(line.x1, line.y1)
-      ctx.bezierCurveTo(line.c1x, line.c1y, line.c2x, line.c2y, line.x2, line.y2)
-    }
-    ctx.stroke()
-
-    // 批量绘制箭头
-    for (const line of normalLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, line.arrowAngle)
-    }
-  }
-
-  // 批量绘制半透明线条（高亮模式下的普通线条）
-  if (fadedLines.length > 0) {
-    ctx.strokeStyle = '#c0c4cc'
-    ctx.fillStyle = '#c0c4cc'
-    ctx.lineWidth = 2
-    ctx.globalAlpha = 0.2
-
-    ctx.beginPath()
-    for (const line of fadedLines) {
-      ctx.moveTo(line.x1, line.y1)
-      ctx.bezierCurveTo(line.c1x, line.c1y, line.c2x, line.c2y, line.x2, line.y2)
-    }
-    ctx.stroke()
-
-    // 批量绘制箭头
-    for (const line of fadedLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, line.arrowAngle)
-    }
-
-    // 恢复透明度
-    ctx.globalAlpha = 1
-  }
+  ctx.globalAlpha = 1
+  ctx.setLineDash([])
 
   // uni-app 环境需要调用 draw() 方法将绘制内容渲染到画布
   canvasManager.draw()
@@ -471,6 +501,7 @@ watch(
     () => props.verticalLines,
     () => props.showVerticalLines,
     () => props.showLinks,
+    () => props.dependencyLineStyleResolver,
     () => props.offsetLeft, // 监听虚拟渲染的偏移量变化
     () => props.offsetTop,
     injectedTheme, // 监听inject的主题变化（computed会自动响应）

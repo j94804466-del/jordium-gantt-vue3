@@ -21,6 +21,7 @@ import GanttConflicts from './Timeline/GanttConflicts.vue'
 import { useI18n } from '../composables/useI18n'
 import { useViewMode } from '../composables/useViewMode' // v1.9.9 视图模式状态管理
 import type { TaskBarConfig } from '../models/configs/TaskBarConfig'
+import type { DependencyLineStyleResolver } from '../models/configs/DependencyLineConfig'
 import { getPredecessorIds } from '../utils/predecessorUtils'
 import { perfMonitor } from '../utils/perfMonitor'
 import { perfMonitor2 } from '../utils/perfMonitor2' // v1.9.6 性能诊断工具
@@ -75,6 +76,7 @@ interface Props {
   scaleConfigs?: Record<TimelineScale, TimelineScaleConfig>
   // 父级任务自动调度：true=父级跟suivant子任务范围（默认），false=保持自身设定日期
   enableParentTaskAutoSchedule?: boolean
+  dependencyLineStyleResolver?: DependencyLineStyleResolver
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -102,6 +104,7 @@ const props = withDefaults(defineProps<Props>(), {
   ongoingTaskBackgroundColor: undefined,
   enableParentTaskAutoSchedule: true,
   scaleConfigs: undefined,
+  dependencyLineStyleResolver: undefined,
 })
 
 // 定义emits
@@ -6066,6 +6069,7 @@ const handleAddSuccessor = (task: Task) => {
           :vertical-lines="monthFirstVerticalLines"
           :show-vertical-lines="currentTimeScale === TimelineScale.WEEK"
           :show-links="viewMode === 'task'"
+          :dependency-line-style-resolver="props.dependencyLineStyleResolver"
           :is-scrolling="isTimelineScrolling"
         />
 

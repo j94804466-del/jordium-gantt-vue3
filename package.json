@@ -1,6 +1,6 @@
 {
   "name": "jordium-gantt-vue3",
-  "version": "1.11.5",
+  "version": "1.11.5-doc.1",
   "type": "module",
   "main": "npm-package/dist/jordium-gantt-vue3.cjs.js",
   "module": "npm-package/dist/jordium-gantt-vue3.es.js",
@@ -22,7 +22,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nelson820125/jordium-gantt-vue3"
+    "url": "https://github.com/j94804466-del/jordium-gantt-vue3.git"
   },
   "homepage": "https://nelson820125.github.io/jordium-gantt-vue3/",
   "keywords": [
@@ -67,7 +67,7 @@
     "dev:demo": "vite",
     "build": "vue-tsc -b && vite build",
     "build:demo": "vue-tsc -b && vite build",
-    "build:lib": "vite build --config vite.config.lib.ts && node scripts/generate-css-export.js",
+    "build:lib": "vite build --config vite.config.lib.ts && node scripts/generate-css-export.js && node scripts/generate-types.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
     "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts",

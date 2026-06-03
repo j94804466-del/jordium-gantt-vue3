@@ -38,6 +38,7 @@ import {
   parseWidthValue,
 } from '../models/configs/TaskListConfig'
 import type { TaskBarConfig } from '../models/configs/TaskBarConfig'
+import type { DependencyLineStyleResolver } from '../models/configs/DependencyLineConfig'
 import { TimelineScale, SCALE_CONFIGS } from '../models/types/TimelineScale'
 import type { TimelineScaleConfig } from '../models/types/TimelineScale'
 import { detectConflicts } from '../utils/conflictUtils'
@@ -95,6 +96,7 @@ const props = withDefaults(defineProps<Props>(), {
   scaleConfigs: undefined,
   rowHeight: 51,
   enableParentTaskAutoSchedule: true,
+  dependencyLineStyleResolver: undefined,
 })
 
 const emit = defineEmits([
@@ -557,6 +559,8 @@ interface Props {
   taskListColumnRenderMode?: 'default' | 'declarative'
   // TaskBar 配置
   taskBarConfig?: TaskBarConfig
+  // 自定义依赖线样式解析器
+  dependencyLineStyleResolver?: DependencyLineStyleResolver
   // 是否启用自动排序（根据开始时间排序任务）
   autoSortByStartDate?: boolean
   // 是否允许拖拽和拉伸（默认为 true）
@@ -3919,6 +3923,7 @@ defineExpose({
           :scale-configs="mergedScaleConfigs"
           :working-hours="props.workingHours"
           :task-bar-config="props.taskBarConfig"
+          :dependency-line-style-resolver="props.dependencyLineStyleResolver"
           :allow-drag-and-resize="props.allowDragAndResize"
           :show-actual-taskbar="props.showActualTaskbar"
           :enable-task-bar-tooltip="props.enableTaskBarTooltip"

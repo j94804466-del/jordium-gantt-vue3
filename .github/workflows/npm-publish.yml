@@ -5,12 +5,14 @@ on:
     branches:
       - main
       - master
+      - doc/branch-dependency-lines
     tags:
       - 'v*'
   pull_request:
     branches:
       - main
       - master
+      - doc/branch-dependency-lines
   workflow_dispatch:
     inputs:
       publish:

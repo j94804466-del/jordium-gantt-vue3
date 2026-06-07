@@ -17,9 +17,9 @@ npm link             # 全局注册该包
 ```
 回到示例项目目录执行：
 ```powershell
-npm uninstall jordium-gantt-vue3 -D -S 2>$null | Out-Null  # 忽略不存在情形
+npm uninstall @lee67892/jordium-gantt-vue3 -D -S 2>$null | Out-Null  # 忽略不存在情形
 npm install
-npm link jordium-gantt-vue3
+npm link @lee67892/jordium-gantt-vue3
 npm run dev
 ```
 如果已经 link 过，只需：
@@ -31,11 +31,11 @@ npm run dev
 ## 回退为 tgz 引用
 将 `package.json` 中：
 ```json
-"jordium-gantt-vue3": "1.4.0"
+"@lee67892/jordium-gantt-vue3": "1.4.0"
 ```
 改回：
 ```json
-"jordium-gantt-vue3": "file:绝对路径/jordium-gantt-vue3-1.4.0.tgz"
+"@lee67892/jordium-gantt-vue3": "file:绝对路径/jordium-gantt-vue3-1.4.0.tgz"
 ```
 然后：
 ```powershell
@@ -56,8 +56,9 @@ npm run dev
 | 现象 | 处理 |
 |------|------|
 | Failed to resolve entry | 确认 dist 产物与 main/module 指向正确，重新 build:lib |
-| 样式缺失 | 确认是否需要单独引入 css，如 `import 'jordium-gantt-vue3/dist/style.css'` |
+| 样式缺失 | 确认是否需要单独引入 css，如 `import '@lee67892/jordium-gantt-vue3/dist/style.css'` |
 | 代码未热更新 | 重新 build:lib 或使用源码 symlink + Vite optimizeDeps.exclude |
 
 ## License
 仅内部开发调试使用。
+

@@ -41,3 +41,8 @@ Desktop.ini
 yarn.lock
 .ai/
 demo/data-custome.json
+# CocoIndex Code (ccc)
+/.cocoindex_code/
+
+# CodeGraph local index
+/.codegraph/

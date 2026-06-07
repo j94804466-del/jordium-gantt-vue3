@@ -1,4 +1,4 @@
-declare module 'jordium-gantt-vue3' {
+declare module '@lee67892/jordium-gantt-vue3' {
   import { DefineComponent } from 'vue'
   
   export const GanttChart: DefineComponent<any, any, any>
@@ -20,4 +20,5 @@ declare module 'jordium-gantt-vue3' {
   }
 }
 
-declare module 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+declare module '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+

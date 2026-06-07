@@ -1,17 +1,17 @@
 # <img src="public/assets/jordium-gantt-vue3-logo.svg" alt="jordium-gantt-vue3 logo" width="32" style="vertical-align:middle;margin-right:8px;" /> jordium-gantt-vue3
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
-    <img src="https://img.shields.io/npm/v/jordium-gantt-vue3?style=flat-square" alt="npm version">
+  <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
+    <img src="https://img.shields.io/npm/v/@lee67892/jordium-gantt-vue3?style=flat-square" alt="npm version">
   </a>
-  <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
-    <img src="https://img.shields.io/npm/dt/jordium-gantt-vue3?style=flat-square" alt="npm total">
+  <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
+    <img src="https://img.shields.io/npm/dt/@lee67892/jordium-gantt-vue3?style=flat-square" alt="npm total">
   </a>
   <a href="https://opensource.org/licenses/MIT">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
   </a>
-  <a href="https://socket.dev/npm/package/jordium-gantt-vue3">
-    <img src="https://badge.socket.dev/npm/package/jordium-gantt-vue3" alt="Socket Security">
+  <a href="https://socket.dev/npm/package/@lee67892/jordium-gantt-vue3">
+    <img src="https://badge.socket.dev/npm/package/@lee67892/jordium-gantt-vue3" alt="Socket Security">
   </a>
   <a href="https://vuejs.org/">
     <img src="https://img.shields.io/badge/Vue.js->=3.5.13-4FC08D?style=flat-square&logo=vue.js&logoColor=white" alt="Vue.js">
@@ -55,7 +55,7 @@
     <strong>📦 Gitee</strong>
   </a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
+  <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
     <strong>📚 npm</strong>
   </a>
 </p>
@@ -98,13 +98,13 @@ jordium-gantt-vue3 是一个现代化的 Vue3 甘特图组件，内置资源视�
 
 ```bash
 # npm
-npm install jordium-gantt-vue3
+npm install @lee67892/jordium-gantt-vue3
 
 # yarn
-yarn add jordium-gantt-vue3
+yarn add @lee67892/jordium-gantt-vue3
 
 # pnpm
-pnpm add jordium-gantt-vue3
+pnpm add @lee67892/jordium-gantt-vue3
 ```
 
 ---
@@ -117,8 +117,8 @@ pnpm add jordium-gantt-vue3
 
 ```vue
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 </script>
 ```
 
@@ -137,8 +137,8 @@ import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   {
@@ -187,7 +187,7 @@ const milestones = ref([
 ```bash
 # npm
 npm install element-plus
-npm install jordium-gantt-vue3
+npm install @lee67892/jordium-gantt-vue3
 npm run dev
 ```
 
@@ -443,8 +443,8 @@ npm run dev
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   {
@@ -475,8 +475,8 @@ const assigneeOptions = ref([
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   {
@@ -533,8 +533,8 @@ const assigneeOptions = ref([
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([])
 const milestones = ref([])
@@ -613,8 +613,8 @@ const handleMilestoneSaved = milestone => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   { id: 1, name: '任务1', startDate: '2025-01-01', endDate: '2025-01-10', progress: 50 },
@@ -745,9 +745,9 @@ const propsExpandAll = ref(false)
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref<Task[]>([
   {
@@ -836,9 +836,9 @@ const handleTaskDragEnd = (task: Task) => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref<Task[]>([
   {
@@ -960,8 +960,8 @@ const handleSuccessorAdded = (event: { targetTask: Task; newTask: Task }) => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([])
 const milestones = ref([])
@@ -1023,9 +1023,9 @@ const handleTaskAdded = e => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref<Task[]>([
   {
@@ -1167,7 +1167,7 @@ const handleTaskRowMoved = async (payload: {
 **Resource 数据示例**：
 
 ```typescript
-import type { Resource, Task } from 'jordium-gantt-vue3'
+import type { Resource, Task } from '@lee67892/jordium-gantt-vue3'
 
 const resources: Resource[] = [
   {
@@ -1294,9 +1294,9 @@ const resource = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Resource } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Resource } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const resources = ref<Resource[]>([
   {
@@ -1408,9 +1408,9 @@ const handleTaskbarResourceChange = (payload: any) => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const milestones = ref<Task[]>([
   {
@@ -1498,10 +1498,10 @@ const handleMilestoneDrag = (milestone: Task) => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 import CustomMilestoneDialog from './CustomMilestoneDialog.vue'
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const milestones = ref<Task[]>([
   {
@@ -1648,7 +1648,7 @@ const handleMilestoneDrag = (milestone: Task) => {
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 interface Props {
   visible: boolean
@@ -1814,7 +1814,7 @@ const tasks = ref([
 type TimelineScale = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'
 
 // 也可以使用常量形式
-import { TimelineScale } from 'jordium-gantt-vue3'
+import { TimelineScale } from '@lee67892/jordium-gantt-vue3'
 
 TimelineScale.HOUR // 'hour' - 小时视图
 TimelineScale.DAY // 'day' - 日视图
@@ -1832,9 +1832,9 @@ TimelineScale.YEAR // 'year' - 年视图
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showAddTask: true, // 显示添加任务按钮
@@ -1865,7 +1865,7 @@ const toolbarConfig: ToolbarConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showAddTask: true, // 保留添加任务
@@ -1893,8 +1893,8 @@ const toolbarConfig: ToolbarConfig = {
 
 ```vue
 <script setup lang="ts">
-import { TimelineScale } from 'jordium-gantt-vue3'
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import { TimelineScale } from '@lee67892/jordium-gantt-vue3'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showTimeScale: true,
@@ -1913,7 +1913,7 @@ const toolbarConfig: ToolbarConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showAddTask: false, // 隐藏所有编辑按钮
@@ -1972,9 +1972,9 @@ const toolbarConfig: ToolbarConfig = {
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskListConfig: TaskListConfig = {
   defaultWidth: 450, // 默认宽度450px（比默认值320px更宽）
@@ -1992,9 +1992,9 @@ const taskListConfig: TaskListConfig = {
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskListConfig: TaskListConfig = {
   defaultWidth: '25%', // 默认占容器宽度的25%
@@ -2014,9 +2014,9 @@ const taskListConfig: TaskListConfig = {
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // 定义要显示的列配置
 const columns: TaskListColumnConfig[] = [
@@ -2044,7 +2044,7 @@ const taskListConfig: TaskListConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // 定义精简列配置
 const columns: TaskListColumnConfig[] = [
@@ -2069,7 +2069,7 @@ const taskListConfig: TaskListConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // 定义包含自定义列的配置
 const columns: TaskListColumnConfig[] = [
@@ -2100,9 +2100,9 @@ const taskListConfig: TaskListConfig = {
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // 定义可动态配置的列
 const availableColumns = ref<TaskListColumnConfig[]>([
@@ -2173,9 +2173,9 @@ const taskListConfig = computed<TaskListConfig>(() => ({
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskBarConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskBarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskBarConfig: TaskBarConfig = {
   showAvatar: true,
@@ -2205,7 +2205,7 @@ const taskBarConfig: TaskBarConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks: Task[] = [
   {
@@ -2232,7 +2232,7 @@ const tasks: Task[] = [
 
 ```vue
 <script setup lang="ts">
-import type { TaskBarConfig } from 'jordium-gantt-vue3'
+import type { TaskBarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskBarConfig: TaskBarConfig = {
   showAvatar: false,
@@ -2249,7 +2249,7 @@ const taskBarConfig: TaskBarConfig = {
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { TaskBarConfig } from 'jordium-gantt-vue3'
+import type { TaskBarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const isTouchDevice = ref('ontouchstart' in window)
 
@@ -2323,8 +2323,8 @@ const taskBarConfig = computed<TaskBarConfig>(() => ({
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const scaleConfigs = {
   day: { cellWidth: 60 },   // 日视图单元格加宽至60px（默认30px）
@@ -2511,9 +2511,9 @@ GanttChart 组件通过 `defineExpose` 暴露了一系列方法，允许父组�
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { TimelineScale } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { TimelineScale } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 // 组件引用
 const ganttRef = ref<InstanceType<typeof GanttChart>>()
@@ -2750,7 +2750,7 @@ const customMessages = {
 
 ```vue
 <script setup>
-import { GanttChart, TaskListColumn, useI18n } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn, useI18n } from '@lee67892/jordium-gantt-vue3'
 
 const { t } = useI18n()
 
@@ -2779,7 +2779,7 @@ const customMessages = {
 
 ```vue
 <script setup>
-import { GanttChart, TaskListColumn, useI18n } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn, useI18n } from '@lee67892/jordium-gantt-vue3'
 
 const { getTranslation } = useI18n()
 
@@ -2805,7 +2805,7 @@ const customMessages = {
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { GanttChart, TaskListColumn, useI18n } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn, useI18n } from '@lee67892/jordium-gantt-vue3'
 
 // 自定义多语言配置
 const customMessages = {
@@ -2866,7 +2866,7 @@ const switchLanguage = () => {
 
 ```vue
 <script setup>
-import { useI18n } from 'jordium-gantt-vue3'
+import { useI18n } from '@lee67892/jordium-gantt-vue3'
 
 const { t, getTranslation, formatTranslation, formatYearMonth, formatMonth } = useI18n()
 
@@ -3047,9 +3047,9 @@ const month = formatMonth(3)  // '3月' (zh-CN) 或 '03' (en-US)
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 import CustomTaskContent from './CustomTaskContent.vue'
 
 const tasks = ref<Task[]>([
@@ -3069,7 +3069,7 @@ const tasks = ref<Task[]>([
 ```vue
 <!-- CustomTaskContent.vue -->
 <script setup lang="ts">
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 interface Props {
   task: Task
@@ -3194,9 +3194,9 @@ const props = defineProps<Props>()
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart, TaskListContextMenu } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListContextMenu } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([])
 
@@ -3286,9 +3286,9 @@ const handleDuplicate = (task: Task) => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart, TaskBarContextMenu } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart, TaskBarContextMenu } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([])
 
@@ -3448,9 +3448,9 @@ const handleSetDependency = (task: Task) => {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart, TaskListColumn } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([
   {
@@ -3586,9 +3586,9 @@ const tasks = ref<Task[]>([
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task, TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task, TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([
   {
@@ -3806,7 +3806,7 @@ TaskList 组件经过深度重构，采用模块化设计，提升了代码可�
 
 - **在线演示**: [https://nelson820125.github.io/jordium-gantt-vue3/](https://nelson820125.github.io/jordium-gantt-vue3/)
 - **GitHub**: [https://github.com/nelson820125/jordium-gantt-vue3](https://github.com/nelson820125/jordium-gantt-vue3)
-- **npm**: [https://www.npmjs.com/package/jordium-gantt-vue3](https://www.npmjs.com/package/jordium-gantt-vue3)
+- **npm**: [https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3](https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3)
 - **更新日志**: [CHANGELOG.md](./CHANGELOG.md)
 - **贡献指南**: [CONTRIBUTING.md](./CONTRIBUTING.md)
 
@@ -3866,3 +3866,4 @@ TaskList 组件经过深度重构，采用模块化设计，提升了代码可�
 <p align="center">
   如果这个项目对你有帮助，请给一个 ⭐️ 支持一下！
 </p>
+

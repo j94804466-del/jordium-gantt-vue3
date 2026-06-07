@@ -1,5 +1,5 @@
 {
-  "name": "jordium-gantt-vue3",
+  "name": "@lee67892/jordium-gantt-vue3",
   "version": "1.11.5-doc.2",
   "type": "module",
   "main": "npm-package/dist/jordium-gantt-vue3.cjs.js",

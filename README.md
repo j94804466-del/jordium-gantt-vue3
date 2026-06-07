@@ -1,17 +1,17 @@
 # <img src="public/assets/jordium-gantt-vue3-logo.svg" alt="jordium-gantt-vue3 logo" width="32" style="vertical-align:middle;margin-right:8px;" /> jordium-gantt-vue3
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
-    <img src="https://img.shields.io/npm/v/jordium-gantt-vue3?style=flat-square" alt="npm version">
+  <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
+    <img src="https://img.shields.io/npm/v/@lee67892/jordium-gantt-vue3?style=flat-square" alt="npm version">
   </a>
-  <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
-    <img src="https://img.shields.io/npm/dt/jordium-gantt-vue3?style=flat-square" alt="npm total">
+  <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
+    <img src="https://img.shields.io/npm/dt/@lee67892/jordium-gantt-vue3?style=flat-square" alt="npm total">
   </a>
   <a href="https://opensource.org/licenses/MIT">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
   </a>
-  <a href="https://socket.dev/npm/package/jordium-gantt-vue3">
-    <img src="https://badge.socket.dev/npm/package/jordium-gantt-vue3" alt="Socket Security">
+  <a href="https://socket.dev/npm/package/@lee67892/jordium-gantt-vue3">
+    <img src="https://badge.socket.dev/npm/package/@lee67892/jordium-gantt-vue3" alt="Socket Security">
   </a>
   <a href="https://vuejs.org/">
     <img src="https://img.shields.io/badge/Vue.js->=3.5.13-4FC08D?style=flat-square&logo=vue.js&logoColor=white" alt="Vue.js">
@@ -55,7 +55,7 @@
     <strong>📦 Gitee</strong>
   </a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
+  <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
     <strong>📚 npm</strong>
   </a>
 </p>
@@ -98,13 +98,13 @@ Install using your preferred package manager:
 
 ```bash
 # npm
-npm install jordium-gantt-vue3
+npm install @lee67892/jordium-gantt-vue3
 
 # yarn
-yarn add jordium-gantt-vue3
+yarn add @lee67892/jordium-gantt-vue3
 
 # pnpm
-pnpm add jordium-gantt-vue3
+pnpm add @lee67892/jordium-gantt-vue3
 ```
 
 ---
@@ -117,8 +117,8 @@ Import the `GanttChart` component and styles:
 
 ```vue
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 </script>
 ```
 
@@ -137,8 +137,8 @@ Create your first Gantt chart:
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   {
@@ -189,7 +189,7 @@ Before running, make sure to install the Element Plus library and the jordium-ga
 ```bash
 # npm
 npm install element-plus
-npm install jordium-gantt-vue3
+npm install @lee67892/jordium-gantt-vue3
 npm run dev
 ```
 
@@ -445,8 +445,8 @@ For complete event documentation, see:
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   {
@@ -477,8 +477,8 @@ const assigneeOptions = ref([
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   {
@@ -535,8 +535,8 @@ const assigneeOptions = ref([
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([])
 const milestones = ref([])
@@ -615,8 +615,8 @@ Control component state through reactive Props binding. Component state will aut
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([
   { id: 1, name: 'Task 1', startDate: '2025-01-01', endDate: '2025-01-10', progress: 50 },
@@ -747,9 +747,9 @@ Tasks are the core elements of the Gantt chart. The component provides complete 
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref<Task[]>([
   {
@@ -838,9 +838,9 @@ Tasks can configure predecessors via the `predecessor` field, and the component 
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref<Task[]>([
   {
@@ -962,8 +962,8 @@ Suitable for scenarios requiring complete custom control bar:
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref([])
 const milestones = ref([])
@@ -1025,9 +1025,9 @@ Allow users to adjust task hierarchy and order by dragging TaskRow:
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const tasks = ref<Task[]>([
   {
@@ -1169,7 +1169,7 @@ Resource management is used to manage human resources or equipment in a project,
 **Resource Data Example**:
 
 ```typescript
-import type { Resource, Task } from 'jordium-gantt-vue3'
+import type { Resource, Task } from '@lee67892/jordium-gantt-vue3'
 
 const resources: Resource[] = [
   {
@@ -1296,9 +1296,9 @@ const resource = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Resource } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Resource } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const resources = ref<Resource[]>([
   {
@@ -1410,9 +1410,9 @@ Using the new event API, component auto-manages data, more concise:
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { Task } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const milestones = ref<Task[]>([
   {
@@ -1500,10 +1500,10 @@ If you need to fully customize the milestone editing interface, you can disable 
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 import CustomMilestoneDialog from './CustomMilestoneDialog.vue'
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const milestones = ref<Task[]>([
   {
@@ -1655,7 +1655,7 @@ const handleMilestoneDrag = (milestone: Task) => {
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 interface Props {
   visible: boolean
@@ -1821,7 +1821,7 @@ Customize the toolbar functional buttons and time scale options.
 type TimelineScale = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'
 
 // Can also use constant form
-import { TimelineScale } from 'jordium-gantt-vue3'
+import { TimelineScale } from '@lee67892/jordium-gantt-vue3'
 
 TimelineScale.HOUR // 'hour' - Hour view
 TimelineScale.DAY // 'day' - Day view
@@ -1839,9 +1839,9 @@ TimelineScale.YEAR // 'year' - Year view
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showAddTask: true, // Show add task button
@@ -1872,7 +1872,7 @@ const toolbarConfig: ToolbarConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showAddTask: true, // Keep add task
@@ -1900,8 +1900,8 @@ const toolbarConfig: ToolbarConfig = {
 
 ```vue
 <script setup lang="ts">
-import { TimelineScale } from 'jordium-gantt-vue3'
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import { TimelineScale } from '@lee67892/jordium-gantt-vue3'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showTimeScale: true,
@@ -1920,7 +1920,7 @@ const toolbarConfig: ToolbarConfig = {
 
 ```vue
 <script setup lang="ts">
-import type { ToolbarConfig } from 'jordium-gantt-vue3'
+import type { ToolbarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const toolbarConfig: ToolbarConfig = {
   showAddTask: false, // Hide all edit buttons
@@ -1979,9 +1979,9 @@ Customize task list display columns, width limits, etc. Task list is located on 
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskListConfig: TaskListConfig = {
   defaultWidth: 450, // Default width 450px (wider than default 320px)
@@ -1999,9 +1999,9 @@ const taskListConfig: TaskListConfig = {
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskListConfig: TaskListConfig = {
   defaultWidth: '25%', // Default 25% of container width
@@ -2021,9 +2021,9 @@ Based on business requirements, you can customize columns to display, column wid
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // Define column configuration to display
 const columns: TaskListColumnConfig[] = [
@@ -2051,7 +2051,7 @@ Only show core information columns, suitable for scenarios with limited space or
 
 ```vue
 <script setup lang="ts">
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // Define simplified Column Configuration
 const columns: TaskListColumnConfig[] = [
@@ -2076,7 +2076,7 @@ Add business-related custom columns, ensure Task object contains corresponding f
 
 ```vue
 <script setup lang="ts">
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // Define configuration with custom columns
 const columns: TaskListColumnConfig[] = [
@@ -2107,9 +2107,9 @@ Combine `ref` and `computed` to achieve dynamic show/hide and width adjustment o
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 // Define dynamically configurable columns
 const availableColumns = ref<TaskListColumnConfig[]>([
@@ -2180,9 +2180,9 @@ Controls task bar display content and interaction behavior。
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { TaskBarConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { TaskBarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskBarConfig: TaskBarConfig = {
   showAvatar: true,
@@ -2212,7 +2212,7 @@ Only certain tasks are non-editable, other tasks are normal.
 
 ```vue
 <script setup lang="ts">
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks: Task[] = [
   {
@@ -2239,7 +2239,7 @@ Only show task bar, hide avatar, title and progress text.
 
 ```vue
 <script setup lang="ts">
-import type { TaskBarConfig } from 'jordium-gantt-vue3'
+import type { TaskBarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const taskBarConfig: TaskBarConfig = {
   showAvatar: false,
@@ -2256,7 +2256,7 @@ In mobile or touch screen scenarios, increase drag threshold and delay time.
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { TaskBarConfig } from 'jordium-gantt-vue3'
+import type { TaskBarConfig } from '@lee67892/jordium-gantt-vue3'
 
 const isTouchDevice = ref('ontouchstart' in window)
 
@@ -2328,8 +2328,8 @@ Customize the cell width, header formatter strings, and buffer sizes for each ti
 </template>
 
 <script setup lang="ts">
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 const scaleConfigs = {
   day: { cellWidth: 60 },   // Widen day view cells to 60px (default 30px)
@@ -2516,9 +2516,9 @@ The GanttChart component exposes a series of methods through `defineExpose`, all
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import type { TimelineScale } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import type { TimelineScale } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
 
 // Component reference
 const ganttRef = ref<InstanceType<typeof GanttChart>>()
@@ -2755,7 +2755,7 @@ Access translation text directly through a reactive object, with concise syntax,
 
 ```vue
 <script setup>
-import { GanttChart, TaskListColumn, useI18n } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn, useI18n } from '@lee67892/jordium-gantt-vue3'
 
 const { t } = useI18n()
 
@@ -2784,7 +2784,7 @@ Supports nested keys and default values, suitable for accessing deep structures 
 
 ```vue
 <script setup>
-import { GanttChart, TaskListColumn, useI18n } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn, useI18n } from '@lee67892/jordium-gantt-vue3'
 
 const { getTranslation } = useI18n()
 
@@ -2810,7 +2810,7 @@ const customMessages = {
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { GanttChart, TaskListColumn, useI18n } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn, useI18n } from '@lee67892/jordium-gantt-vue3'
 
 // Custom multilingual configuration
 const customMessages = {
@@ -2871,7 +2871,7 @@ const switchLanguage = () => {
 
 ```vue
 <script setup>
-import { useI18n } from 'jordium-gantt-vue3'
+import { useI18n } from '@lee67892/jordium-gantt-vue3'
 
 const { t, getTranslation, formatTranslation, formatYearMonth, formatMonth } = useI18n()
 
@@ -3052,9 +3052,9 @@ Used to customize task display content in task list (TaskRow) and timeline (Task
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 import CustomTaskContent from './CustomTaskContent.vue'
 
 const tasks = ref<Task[]>([
@@ -3074,7 +3074,7 @@ const tasks = ref<Task[]>([
 ```vue
 <!-- CustomTaskContent.vue -->
 <script setup lang="ts">
-import type { Task } from 'jordium-gantt-vue3'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 interface Props {
   task: Task
@@ -3199,9 +3199,9 @@ Used to customize the context menu content for TaskRow (task list row).
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart, TaskListContextMenu } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListContextMenu } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([])
 
@@ -3291,9 +3291,9 @@ Used to customize the context menu content for TaskBar (timeline task bar).
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart, TaskBarContextMenu } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart, TaskBarContextMenu } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([])
 
@@ -3453,9 +3453,9 @@ The `TaskListColumn` component provides two slots for customizing task list colu
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart, TaskListColumn } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task } from 'jordium-gantt-vue3'
+import { GanttChart, TaskListColumn } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([
   {
@@ -3591,9 +3591,9 @@ In default mode (`taskListColumnRenderMode="default"`), you can customize column
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GanttChart } from 'jordium-gantt-vue3'
-import 'jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
-import type { Task, TaskListConfig, TaskListColumnConfig } from 'jordium-gantt-vue3'
+import { GanttChart } from '@lee67892/jordium-gantt-vue3'
+import '@lee67892/jordium-gantt-vue3/dist/assets/jordium-gantt-vue3.css'
+import type { Task, TaskListConfig, TaskListColumnConfig } from '@lee67892/jordium-gantt-vue3'
 
 const tasks = ref<Task[]>([
   {
@@ -3811,7 +3811,7 @@ Following Element Plus design conventions, z-index is divided into **viewport-le
 
 - **Live Demo**: [https://nelson820125.github.io/jordium-gantt-vue3/](https://nelson820125.github.io/jordium-gantt-vue3/)
 - **GitHub**: [https://github.com/nelson820125/jordium-gantt-vue3](https://github.com/nelson820125/jordium-gantt-vue3)
-- **npm**: [https://www.npmjs.com/package/jordium-gantt-vue3](https://www.npmjs.com/package/jordium-gantt-vue3)
+- **npm**: [https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3](https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3)
 - **Changelog**: [CHANGELOG.md](./CHANGELOG.md)
 - **Contributing Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md)
 
@@ -3875,3 +3875,4 @@ Buy the author a coffee ☕ — it keeps the motivation going and the project mo
 <p align="center">
   If this project helps you, please give it a ⭐️ to support it!
 </p>
+

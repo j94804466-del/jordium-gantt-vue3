@@ -1696,11 +1696,11 @@ const handleCustomMenuAction = (action: string, task: Task) => {
         </button>
         <button class="sponsor-btn" @click="showSponsorDialog = true">{{ demoMessages.sponsor?.btnLabel || '&#9749; Sponsor' }}</button>
         <span class="docs-divider"></span>
-        <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
-          <img src="https://img.shields.io/npm/v/jordium-gantt-vue3?style=flat-square" alt="npm version">
+        <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
+          <img src="https://img.shields.io/npm/v/@lee67892/jordium-gantt-vue3?style=flat-square" alt="npm version">
         </a>
-        <a href="https://www.npmjs.com/package/jordium-gantt-vue3">
-          <img src="https://img.shields.io/npm/dt/jordium-gantt-vue3?style=flat-square" alt="npm total">
+        <a href="https://www.npmjs.com/package/@lee67892/jordium-gantt-vue3">
+          <img src="https://img.shields.io/npm/dt/@lee67892/jordium-gantt-vue3?style=flat-square" alt="npm total">
         </a>
         <span class="docs-divider"></span>
         <a href="#github-docs" class="doc-link github-link" @click="handleGithubDocsClick">
@@ -6283,4 +6283,5 @@ const handleCustomMenuAction = (action: string, task: Task) => {
   background: #e4e7ed;
 }
 </style>
+
 

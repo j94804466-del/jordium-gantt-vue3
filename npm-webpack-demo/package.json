@@ -12,7 +12,7 @@
   "license": "ISC",
   "dependencies": {
     "element-plus": "^2.11.7",
-    "jordium-gantt-vue3": "^1.4.2-patch.1",
+    "@lee67892/jordium-gantt-vue3": "^1.11.5-doc.2",
     "vue": "^3.4.34"
   },
   "devDependencies": {

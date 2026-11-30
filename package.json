@@ -1,6 +1,6 @@
 {
   "name": "@lee67892/jordium-gantt-vue3",
-  "version": "1.11.5-doc.3",
+  "version": "1.11.5-doc.4",
   "type": "module",
   "main": "npm-package/dist/jordium-gantt-vue3.cjs.js",
   "module": "npm-package/dist/jordium-gantt-vue3.es.js",
@@ -107,4 +107,3 @@
     "vue-tsc": "^2.2.8"
   }
 }
-

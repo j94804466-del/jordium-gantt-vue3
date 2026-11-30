@@ -4,7 +4,11 @@ import type { Task } from '../models/classes/Task'
 import { getPredecessorIds } from '../utils/predecessorUtils'
 import { CanvasContextManager } from '../utils/canvasUtils'
 import type { LinkConfig } from '../models/configs/TaskBarConfig'
-import type { DependencyLineState, DependencyLineStyle, DependencyLineStyleResolver } from '../models/configs/DependencyLineConfig'
+import type {
+  DependencyLineState,
+  DependencyLineStyle,
+  DependencyLineStyleResolver,
+} from '../models/configs/DependencyLineConfig'
 import { DEFAULT_LINK_CONFIG } from '../models/configs/TaskBarConfig'
 
 // 定义 TaskBar 位置信息类型
@@ -129,10 +133,7 @@ const drawLinks = () => {
   if (!props.showLinks) return
 
   // 获取当前渲染的任务ID集合
-  const currentTaskIds = new Set<number>()
-  for (const task of props.tasks) {
-    currentTaskIds.add(task.id)
-  }
+  const tasksById = new Map(props.tasks.map(task => [task.id, task]))
 
   // 是否处于高亮模式
   const isHighlightMode = props.highlightedTaskId !== null
@@ -174,7 +175,8 @@ const drawLinks = () => {
       const fromBar = props.taskBarPositions[predecessorId]
       const toBar = props.taskBarPositions[task.id]
 
-      if (!fromBar || !toBar || !currentTaskIds.has(predecessorId)) {
+      const predecessorTask = tasksById.get(predecessorId)
+      if (!fromBar || !toBar || !predecessorTask) {
         continue
       }
 
@@ -367,8 +369,21 @@ const drawLinks = () => {
       }
 
       const lineData: LineData = {
-        x1, y1, x2, y2, c1x, c1y, c2x, c2y, arrowAngle, polyPoints,
-        style: props.dependencyLineStyleResolver?.({ sourceTask: predecessorTask, targetTask: task, state: lineState }),
+        x1,
+        y1,
+        x2,
+        y2,
+        c1x,
+        c1y,
+        c2x,
+        c2y,
+        arrowAngle,
+        polyPoints,
+        style: props.dependencyLineStyleResolver?.({
+          sourceTask: predecessorTask,
+          targetTask: task,
+          state: lineState,
+        }),
       }
 
       if (lineState === 'highlighted') {
@@ -385,13 +400,6 @@ const drawLinks = () => {
 
   // R1: 合并连线配置
   const cfg = { ...DEFAULT_LINK_CONFIG, ...props.linkConfig }
-
-  // 批量绘制：设置虚线/实线样式
-  if (cfg.style === 'dotted') {
-    ctx.setLineDash([6, 4])
-  } else {
-    ctx.setLineDash([])
-  }
 
   // R1: 根据 type 选择路径绘制函数
   const drawPath = (ctx: CanvasRenderingContext2D, line: LineData) => {
@@ -427,79 +435,47 @@ const drawLinks = () => {
     return line.arrowAngle // bezier 使用控制点推导的角度
   }
 
-  // 批量绘制高亮线条
-  if (highlightedLines.length > 0) {
-    ctx.strokeStyle = cfg.highlightColor
-    ctx.fillStyle = cfg.highlightColor
-    ctx.lineWidth = cfg.highlightWidth
-    ctx.globalAlpha = 1
-
-    ctx.beginPath()
-    for (const line of highlightedLines) {
-      drawPath(ctx, line)
+  const drawStyledLines = (lines: LineData[], color: string, width: number, opacity = 1) => {
+    const defaultDash = cfg.style === 'dotted' ? [6, 4] : []
+    const groups = new Map<string, { style: Required<DependencyLineStyle>; lines: LineData[] }>()
+    for (const line of lines) {
+      const strokeColor = line.style?.strokeColor ?? color
+      const style = {
+        strokeColor,
+        arrowColor: line.style?.arrowColor ?? strokeColor,
+        lineWidth: line.style?.lineWidth ?? width,
+        lineDash: line.style?.lineDash ?? defaultDash,
+        opacity: line.style?.opacity ?? opacity,
+      }
+      const key = JSON.stringify(style)
+      const group = groups.get(key)
+      if (group) group.lines.push(line)
+      else groups.set(key, { style, lines: [line] })
     }
-    ctx.stroke()
 
-    for (const line of highlightedLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, getArrowAngle(line), cfg.highlightWidth)
-    }
-  }
+    for (const { style, lines: groupLines } of groups.values()) {
+      ctx.strokeStyle = style.strokeColor
+      ctx.fillStyle = style.arrowColor
+      ctx.lineWidth = style.lineWidth
+      ctx.globalAlpha = style.opacity
+      ctx.setLineDash(style.lineDash)
 
-  // 批量绘制悬停线条
-  if (hoveredLines.length > 0) {
-    ctx.strokeStyle = cfg.hoverColor
-    ctx.fillStyle = cfg.hoverColor
-    ctx.lineWidth = 2
-    ctx.globalAlpha = 1
+      ctx.beginPath()
+      for (const line of groupLines) drawPath(ctx, line)
+      ctx.stroke()
 
-    ctx.beginPath()
-    for (const line of hoveredLines) {
-      drawPath(ctx, line)
-    }
-    ctx.stroke()
-
-    for (const line of hoveredLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, getArrowAngle(line), 2)
-    }
-  }
-
-  // 批量绘制普通线条
-  if (normalLines.length > 0) {
-    ctx.strokeStyle = cfg.color
-    ctx.fillStyle = cfg.color
-    ctx.lineWidth = cfg.width
-    ctx.globalAlpha = 1
-
-    ctx.beginPath()
-    for (const line of normalLines) {
-      drawPath(ctx, line)
-    }
-    ctx.stroke()
-
-    for (const line of normalLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, getArrowAngle(line), cfg.width)
+      for (const line of groupLines) {
+        drawArrowOptimized(ctx, line.x2, line.y2, getArrowAngle(line), style.lineWidth)
+      }
     }
   }
 
-  // 批量绘制半透明线条（高亮模式下的普通线条）
-  if (fadedLines.length > 0) {
-    ctx.strokeStyle = cfg.color
-    ctx.fillStyle = cfg.color
-    ctx.lineWidth = cfg.width
-    ctx.globalAlpha = 0.2
-
-    ctx.beginPath()
-    for (const line of fadedLines) {
-      drawPath(ctx, line)
-    }
-    ctx.stroke()
-
-    for (const line of fadedLines) {
-      drawArrowOptimized(ctx, line.x2, line.y2, getArrowAngle(line), cfg.width)
-    }
-
-    ctx.globalAlpha = 1
-  }
+  drawStyledLines(highlightedLines, cfg.highlightColor, cfg.highlightWidth)
+  drawStyledLines(hoveredLines, cfg.hoverColor, 2)
+  drawStyledLines(normalLines, cfg.color, cfg.width)
+  drawStyledLines(fadedLines, cfg.color, cfg.width, 0.2)
+  ctx.globalAlpha = 1
+  ctx.setLineDash([])
 
   // uni-app 环境需要调用 draw() 方法将绘制内容渲染到画布
   canvasManager.draw()
@@ -685,6 +661,7 @@ watch(
     () => props.offsetLeft, // 监听虚拟渲染的偏移量变化
     () => props.offsetTop,
     injectedTheme, // 监听inject的主题变化（computed会自动响应）
+    () => props.dependencyLineStyleResolver,
     () => props.linkConfig, // R1: 监听连线样式配置变化
   ],
   () => {

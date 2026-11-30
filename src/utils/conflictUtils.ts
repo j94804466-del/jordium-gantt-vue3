@@ -353,10 +353,6 @@ export function getTimeIntersection(
   const intersectionStart = new Date(Math.max(start1.getTime(), start2.getTime()))
   const intersectionEnd = new Date(Math.min(end1.getTime(), end2.getTime()))
 
-  if (intersectionStart.getTime() >= intersectionEnd.getTime()) {
-    return null
-  }
-
   return {
     start: intersectionStart,
     end: intersectionEnd,

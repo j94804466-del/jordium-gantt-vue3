@@ -17,6 +17,7 @@ defineSlots<{
   default?:(scope: {
     row: any
     $index: number
+    close: () => void
   }) => any
 }>()
 

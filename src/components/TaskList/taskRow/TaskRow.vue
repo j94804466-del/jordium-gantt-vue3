@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-import { ref, computed, useSlots, toRef, inject, type ComputedRef } from 'vue'
+import { ref, computed, useSlots, toRef, inject, watch, nextTick, type ComputedRef } from 'vue'
 import type { StyleValue } from 'vue'
 import { DynamicRenderer } from '../composables/taskRow/dynamicRenderer'
 import { useI18n } from '../../../composables/useI18n'
@@ -285,6 +285,30 @@ const handleContextMenu = (event: MouseEvent) => {
   }
   handleContextMenuBase(event)
 }
+
+const customContextMenuRef = ref<HTMLElement | null>(null)
+const adjustedCustomMenuPos = ref({ x: 0, y: 0 })
+
+watch(
+  [contextMenuVisible, contextMenuPosition],
+  ([visible, pos]) => {
+    if (!visible || !shouldShowCustomContextMenu.value) return
+    adjustedCustomMenuPos.value = { x: pos.x, y: pos.y }
+    nextTick(() => {
+      const menuEl = customContextMenuRef.value
+      if (!menuEl) return
+      const rect = menuEl.getBoundingClientRect()
+      const padding = 8
+      const maxX = Math.max(padding, window.innerWidth - rect.width - padding)
+      const maxY = Math.max(padding, window.innerHeight - rect.height - padding)
+      adjustedCustomMenuPos.value = {
+        x: Math.min(Math.max(padding, pos.x), maxX),
+        y: Math.min(Math.max(padding, pos.y), maxY),
+      }
+    })
+  },
+  { deep: true }
+)
 
 // TaskRow拖拽功能
 const taskRowRef = ref<HTMLElement | null>(null)
@@ -722,11 +746,12 @@ const displayEndDate = computed(() => {
           contextMenuVisible &&
           declarativeTaskListContextMenu?.defaultSlot
         "
+        ref="customContextMenuRef"
         class="gantt-context-menu-wrapper"
         :style="{
           position: 'fixed',
-          left: `${contextMenuPosition.x}px`,
-          top: `${contextMenuPosition.y}px`,
+          left: `${adjustedCustomMenuPos.x}px`,
+          top: `${adjustedCustomMenuPos.y}px`,
           zIndex: 9999,
         }"
       >
@@ -734,6 +759,7 @@ const displayEndDate = computed(() => {
           :is="declarativeTaskListContextMenu.defaultSlot"
           :row="contextMenuTask"
           :$index="props.rowIndex ?? -1"
+          :close="closeContextMenu"
         />
       </div>
     </Teleport>

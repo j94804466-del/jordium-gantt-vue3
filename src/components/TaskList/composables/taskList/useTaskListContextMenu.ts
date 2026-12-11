@@ -9,6 +9,7 @@ export interface DeclarativeContextMenuConfig {
   defaultSlot?: (scope: {
     row: Task
     $index: number
+    close: () => void
   }) => VNodeChild
   // 指定哪些任务类型显示此右键菜单
   taskType?: string | string[]
@@ -49,6 +50,7 @@ export function extractTaskListContextMenuConfig(
         default?: (scope: {
           row: Task
           $index: number
+          close: () => void
         }) => VNodeChild
       }
     | null

@@ -1,166 +1,35 @@
-export interface Task {
-  id: number
-  name: string
-  predecessor?: number[]
-  assignee?: string | string[]
-  assigneeName?: string
-  avatar?: string | string[]
-  startDate?: string
-  endDate?: string
-  actualStartDate?: string
-  actualEndDate?: string
-  progress?: number
-  estimatedHours?: number
-  actualHours?: number
-  parentId?: number
-  children?: Task[]
-  collapsed?: boolean
-  isParent?: boolean
-  type?: string
-  description?: string
-  icon?: string
-  level?: number
-  isTimerRunning?: boolean
-  timerStartTime?: number
-  timerEndTime?: number
-  timerStartDesc?: string
-  timerElapsedTime?: number
-  isEditable?: boolean
-  barColor?: string
-  resources?: Resource[]
-  [key: string]: unknown
-}
-
-export interface Resource {
-  id: string | number
-  name: string
-  avatar?: string
-  tasks?: Task[]
-  [key: string]: unknown
-}
-
-export type TimelineScale = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'
-
-export interface TimelineScaleConfig {
-  cellWidth?: number
-  columnWidth?: number
-  minColumnWidth?: number
-  maxColumnWidth?: number
-  buffer?: number
-  headerFormatter?: (date: Date) => string
-}
-
-export interface TaskBarConfig {
-  showAvatar?: boolean
-  showTitle?: boolean
-  showProgress?: boolean
-  dragThreshold?: number
-  resizeHandleWidth?: number
-  enableDragDelay?: boolean
-  dragDelayTime?: number
-}
-
-export interface TaskListConfig {
-  defaultWidth?: number | string
-  minWidth?: number | string
-  maxWidth?: number | string
-  showAllColumns?: boolean
-}
-
-export interface ResourceListConfig {
-  defaultWidth?: number | string
-  minWidth?: number | string
-  maxWidth?: number | string
-  showAllColumns?: boolean
-}
-
-export type TaskListColumnType =
-  | 'name'
-  | 'predecessor'
-  | 'assignee'
-  | 'startDate'
-  | 'endDate'
-  | 'estimatedHours'
-  | 'actualHours'
-  | 'progress'
-  | string
-
-export type ResourceListColumnType = string
-export type ColumnFormatter = (value: unknown, row: Task, index: number) => string
-export type ResourceColumnFormatter = (value: unknown, row: Resource, index: number) => string
-
-export interface TaskListColumnConfig {
-  key: TaskListColumnType
-  label?: string
-  visible?: boolean
-  width?: number | string
-  formatter?: ColumnFormatter
-}
-
-export interface ResourceListColumnConfig {
-  key: ResourceListColumnType
-  label?: string
-  visible?: boolean
-  width?: number | string
-  formatter?: ResourceColumnFormatter
-}
-
-export interface ToolbarConfig {
-  showAddTask?: boolean
-  showAddMilestone?: boolean
-  showTodayLocate?: boolean
-  showExportCsv?: boolean
-  showExportPdf?: boolean
-  showLanguage?: boolean
-  showTheme?: boolean
-  showFullscreen?: boolean
-  showTimeScale?: boolean
-  showExpandCollapse?: boolean
-  showViewMode?: boolean
-}
-
-export type DependencyLineState = 'normal' | 'highlighted' | 'hovered' | 'faded'
-
-export interface DependencyLineStyle {
-  strokeColor?: string
-  arrowColor?: string
-  lineWidth?: number
-  lineDash?: number[]
-  opacity?: number
-}
-
-export interface DependencyLineStyleContext {
-  sourceTask: Task
-  targetTask: Task
-  state: DependencyLineState
-}
-
-export type DependencyLineStyleResolver = (
-  context: DependencyLineStyleContext
-) => DependencyLineStyle | undefined
-
-export const TimelineScale: {
-  HOUR: 'hour'
-  DAY: 'day'
-  WEEK: 'week'
-  MONTH: 'month'
-  QUARTER: 'quarter'
-  YEAR: 'year'
-}
-
-export const GanttChart: any
-export const TaskList: any
-export const TaskListColumn: any
-export const TaskListContextMenu: any
-export const Timeline: any
-export const TaskBar: any
-export const TaskBarContextMenu: any
-export const TaskDrawer: any
-export const MilestonePoint: any
-export const MilestoneDialog: any
-export const TaskRow: any
-export function createResource(...args: unknown[]): Resource
-export function useMessage(): unknown
-export function useI18n(): unknown
-declare const plugin: { install: (app: unknown) => void }
-export default plugin
+import { App } from 'vue';
+export { default as GanttChart } from './components/GanttChart.vue';
+export { default as TaskList } from './components/TaskList/TaskList.vue';
+export { default as TaskListColumn } from './components/TaskList/TaskListColumn.vue';
+export { default as TaskListContextMenu } from './components/TaskList/TaskListContextMenu.vue';
+export { default as Timeline } from './components/Timeline.vue';
+export { default as TaskBar } from './components/TaskBar.vue';
+export { default as TaskBarContextMenu } from './components/Timeline/TaskBarContextMenu.vue';
+export { default as TaskDrawer } from './components/TaskDrawer.vue';
+export { default as MilestonePoint } from './components/MilestonePoint.vue';
+export { default as MilestoneDialog } from './components/MilestoneDialog.vue';
+export { default as TaskRow } from './components/TaskList/taskRow/TaskRow.vue';
+export { default as CalendarView } from './components/Calendar/CalendarView.vue';
+export { default as ResourceFilterSelect } from './components/Calendar/ResourceFilterSelect.vue';
+export { default as ResourceUsageView } from './components/ResourceUsage/ResourceUsageView.vue';
+export type { Task } from './models/classes/Task.ts';
+export type { Resource, ResourceType, ResourceTypeOption } from './models/classes/Resource.ts';
+export { createResource } from './utils/resourceUtils.ts';
+export { createWorkCalendarResolver } from './utils/workCalendarUtils.ts';
+export { resolveWorkCalendarDisplayOverride } from './utils/workCalendarUtils.ts';
+export { useMessage } from './composables/useMessage.ts';
+export { useI18n } from './composables/useI18n';
+export type { TaskListConfig, TaskListColumnConfig, TaskListColumnType, ColumnFormatter, } from './models/configs/TaskListConfig';
+export type { ResourceListConfig, ResourceListColumnConfig, ResourceListColumnType, ResourceColumnFormatter, } from './models/configs/ResourceListConfig';
+export type { TaskBarConfig, LinkConfig, LinkType } from './models/configs/TaskBarConfig';
+export type { ToolbarConfig } from './models/configs/ToolbarConfig';
+export type { DependencyLineStyle, DependencyLineState, DependencyLineStyleContext, DependencyLineStyleResolver } from './models/configs/DependencyLineConfig';
+export type { CalendarScale, CalendarSelectionDraft, CalendarSelectionRange, WorkingHoursConfig, } from './models/types/CalendarTypes';
+export type { ResourceUsageScale, ResourceUsageCellData, ResourceUsageCellPayload, ResourceUsageTaskBreakdown, ResourceUsageTaskDetailClickPayload, WorkCalendarException, ResolveWorkingMinutes, ResourceOffOrLeaveLevel, } from './models/types/ResourceUsageTypes';
+export type { GanttViewMode } from './components/GanttToolbar.vue';
+export declare const install: (app: App) => void;
+declare const _default: {
+    install: (app: App) => void;
+};
+export default _default;

@@ -118,15 +118,39 @@ export function useTaskRowContextMenu(
     closeContextMenu()
   }
 
+  const handleScroll = () => {
+    if (contextMenuVisible.value) {
+      closeContextMenu()
+    }
+  }
+
+  const handleResize = () => {
+    if (contextMenuVisible.value) {
+      closeContextMenu()
+    }
+  }
+
+  const handleKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && contextMenuVisible.value) {
+      closeContextMenu()
+    }
+  }
+
   // 生命周期钩子 - 注册事件监听器
   onMounted(() => {
     window.addEventListener('close-all-taskbar-menus', closeContextMenu)
     document.addEventListener('click', handleDocumentClick)
+    window.addEventListener('scroll', handleScroll, true)
+    window.addEventListener('resize', handleResize)
+    window.addEventListener('keydown', handleKeydown)
   })
 
   onUnmounted(() => {
     window.removeEventListener('close-all-taskbar-menus', closeContextMenu)
     document.removeEventListener('click', handleDocumentClick)
+    window.removeEventListener('scroll', handleScroll, true)
+    window.removeEventListener('resize', handleResize)
+    window.removeEventListener('keydown', handleKeydown)
     // 清理定时器和watch
     if (timerInterval.value) {
       clearInterval(timerInterval.value)
